@@ -1,6 +1,6 @@
 # CKS — Claude Code Starter Kit
 
-> **Version 4.0.1** | Built 2026-03-31 | `2e422fe`
+> **Version 4.0.1** | Built 2026-04-17 | `a9cc03c`
 
 A Claude Code plugin providing a 5-phase feature lifecycle — from idea to production. Discover, design, sprint, review, and release with structured workflows, AI agents, and quality gates.
 
@@ -182,7 +182,7 @@ Pick the level of ceremony that matches the moment:
 cks/
 ├── .claude-plugin/        ← Plugin manifest (version tracked here)
 ├── commands/              ← Slash commands (one .md per command)
-├── agents/                ← Sub-agent definitions (25 agents)
+├── agents/                ← Sub-agent definitions (36 agents)
 │   ├── prd-discoverer     ← Phase 1: Discovery (11 Elements)
 │   ├── prd-designer       ← Phase 2: Design (Stitch MCP + agent teams)
 │   ├── prd-planner        ← Phase 3: Sprint Planning + TDD

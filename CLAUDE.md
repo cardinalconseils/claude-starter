@@ -14,8 +14,8 @@ A Claude Code plugin providing a 5-phase feature lifecycle toolkit — discover,
 ## Project Structure
 ```
 .claude-plugin/       — Plugin manifest (plugin.json)
-agents/               — 30+ agent definitions (YAML frontmatter + system prompt)
-commands/             — 47 slash commands (/cks:* prefix)
+agents/               — 36 agent definitions (YAML frontmatter + system prompt)
+commands/             — 49 slash commands (/cks:* prefix)
 hooks/                — Event hooks (SessionStart, PreToolUse, PostToolUse, Stop)
   handlers/           — Hook handler scripts
 scripts/              — Utility scripts (cks-log.sh, bump-version.sh)
