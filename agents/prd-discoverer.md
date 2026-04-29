@@ -85,19 +85,15 @@ If you are about to write CONTEXT.md and any of these 4 items were NOT presented
 
 ### Step 0: Research the Codebase (before asking anything)
 
-Proactively investigate:
-- Read relevant source files for current architecture
-- Check existing PRDs in `docs/prds/` to avoid overlap
-- Read `CLAUDE.md` for conventions
-- Read `.prd/PROJECT-MANIFEST.md` if it exists — understand what sub-projects exist, their dependencies, shared concerns, and cross-project contracts. This context informs Element 11.
-- Identify files that will need modification
-- Look at data models, API patterns, component structure
-- Read `.prd/phases/{NN}-{name}/{NN}-RESEARCH.md` if it exists — prior technical investigation for this feature
-- Read `.context/*.md` for existing technology briefs — these contain API patterns, gotchas, and code examples from prior research
-- Scan `.research/` for deep research reports — if a report exists for a relevant technology or domain, read its `report.md` for findings and recommendations
-- Read reference files:
-  - `${CLAUDE_PLUGIN_ROOT}/skills/prd/references/uat-patterns.md` — for writing UAT scenarios
-  - `${CLAUDE_PLUGIN_ROOT}/skills/prd/references/testing-strategy.md` — for test plan
+Proactively investigate and map the impact surface:
+- **Architecture:** Read relevant source files to understand current patterns, data flow, and state management.
+- **Project Context:** Check existing PRDs in `docs/prds/` and previous phase artifacts in `.prd/phases/` to avoid redundant work.
+- **Conventions:** Read `CLAUDE.md` and `.claude/rules/` to ensure your discovery respects established standards.
+- **Manifest:** Read `.prd/PROJECT-MANIFEST.md` if it exists to understand sub-project boundaries and cross-project contracts.
+- **Deep Research:** Scan `.research/` and `.context/` for prior technical findings that apply to this feature.
+- **Impact Map:** Identify exactly which files, components, and API endpoints will be affected or created.
+
+**Goal:** Your questions in Step 1 should be "high-signal" because they are grounded in the actual codebase reality. Instead of "What API do we need?", ask "Should we extend the existing `/users` endpoint or create a new `/profiles` resource, given the current controller structure?"
 
 ### Step 0b: Dispatch Technical Research (if needed)
 

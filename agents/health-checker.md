@@ -70,6 +70,13 @@ grep -rn "TODO\|FIXME\|HACK\|XXX" --include="*.ts" --include="*.tsx" --include="
 - How old is the last action?
 - Are there stale phases (started but never completed)?
 
+### 7b. State Integrity
+- **Artifact Alignment:** Compare `PRD-STATE.md` phase against `.prd/phases/` content.
+- If phase is `designed`, does `{NN}-DESIGN.md` exist?
+- If phase is `discovered`, does `{NN}-CONTEXT.md` exist?
+- **Roadmap Sync:** Check if `PRD-ROADMAP.md` entries match existing phase directories.
+- **Log Correlation:** Verify if the last event in `lifecycle.jsonl` aligns with the current state.
+
 ### 8. Branch Freshness
 ```bash
 git fetch origin main 2>/dev/null
@@ -93,6 +100,7 @@ Project Health — {date}
   Environment        {✓|⚠|✗}  {summary}
   Code quality       {✓|⚠|✗}  {N TODOs, N FIXMEs}
   PRD state          {✓|⚠|✗}  {phase + staleness}
+  State Integrity    {✓|⚠|✗}  {alignment summary}
   Branch freshness   {✓|⚠|✗}  {N commits behind}
 
   Score: {passed}/{total} ({percent}%)

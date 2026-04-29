@@ -3,6 +3,18 @@
 mkdir -p .prd/logs
 date -u +"%Y-%m-%dT%H:%M" > .prd/logs/.current_session_id
 
+# --- Dependency Checks ---
+MISSING_TOOLS=()
+command -v jq >/dev/null 2>&1 || MISSING_TOOLS+=("jq")
+command -v curl >/dev/null 2>&1 || MISSING_TOOLS+=("curl")
+command -v git >/dev/null 2>&1 || MISSING_TOOLS+=("git")
+
+if [ ${#MISSING_TOOLS[@]} -gt 0 ]; then
+  echo "⚠️  Missing required tools: ${MISSING_TOOLS[*]}"
+  echo "   Some CKS features may be degraded. Install them for the best experience."
+  echo ""
+fi
+
 # --- Version change detection ---
 PLUGIN_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CURRENT_VERSION=$(grep '"version"' "$PLUGIN_ROOT/.claude-plugin/plugin.json" 2>/dev/null | head -1 | sed 's/.*: *"//;s/".*//')
@@ -44,13 +56,18 @@ fi
 
 if [ -f ".prd/PRD-STATE.md" ]; then
   # Existing project — show resume status
-  PHASE=$(grep "Active Phase:" .prd/PRD-STATE.md | sed 's/.*: *//;s/\*//g' | xargs)
-  PHASE_NAME=$(grep "Phase Name:" .prd/PRD-STATE.md | sed 's/.*: *//;s/\*//g' | xargs)
-  STATUS=$(grep "Phase Status:" .prd/PRD-STATE.md | sed 's/.*: *//;s/\*//g' | xargs)
-  LAST=$(grep "Last Action:" .prd/PRD-STATE.md | head -1 | sed 's/.*: *//;s/\*//g' | xargs)
-  LAST_DATE=$(grep "Last Action Date:" .prd/PRD-STATE.md | sed 's/.*: *//;s/\*//g' | xargs)
-  NEXT=$(grep "Next Action:" .prd/PRD-STATE.md | sed 's/.*: *//;s/\*//g' | xargs)
-  CMD=$(grep "Suggested Command:" .prd/PRD-STATE.md | sed 's/.*: *//;s/\*//g' | xargs)
+  # Robust extraction helper
+  get_state_val() {
+    grep "$1:" .prd/PRD-STATE.md | head -1 | sed "s/.*$1: *//;s/\*//g" | xargs
+  }
+
+  PHASE=$(get_state_val "Active Phase")
+  PHASE_NAME=$(get_state_val "Phase Name")
+  STATUS=$(get_state_val "Phase Status")
+  LAST=$(get_state_val "Last Action")
+  LAST_DATE=$(get_state_val "Last Action Date")
+  NEXT=$(get_state_val "Next Action")
+  CMD=$(get_state_val "Suggested Command")
 
   # Check for session continuity — last session's learnings
   LEARNINGS_DIR=".learnings"
