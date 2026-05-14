@@ -13,6 +13,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
 
+
+## [4.13.16] - 2026-05-13
+
+### Added
+- Add system architecture tier as discovery element 12
+
 ## [4.13.15] - 2026-05-13
 
 ### Added
