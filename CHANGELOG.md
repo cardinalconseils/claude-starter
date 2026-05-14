@@ -8,6 +8,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ---
 
 
+
+## [5.0.2] - 2026-05-14
+
+### Maintenance
+- Update PRD-STATE for wave8
+
 ## [5.0.1] - 2026-05-14
 
 ### Added
