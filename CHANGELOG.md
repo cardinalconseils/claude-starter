@@ -17,6 +17,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
 
+
+## [5.1.48] - 2026-05-20
+
+### Added
+- Add prompt-caching skill — MARK-ORDER-VERIFY, economics, silent invalidators (v5.1.47)
+
 ## [5.1.47] - 2026-05-20
 
 ### Added
