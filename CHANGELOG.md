@@ -19,6 +19,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
 
+
+## [5.1.58] - 2026-05-20
+
+### Documentation
+- Add /cks:expert to command registry
+
 ## [5.1.57] - 2026-05-20
 
 ### Added

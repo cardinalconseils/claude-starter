@@ -1,6 +1,6 @@
 # CKS Workflow Reference
 
-> **Version 5.1.57** | Built 2026-05-20 | `582fff7`
+> **Version 5.1.58** | Built 2026-05-20 | `e673cef`
 
 ## How to Call `/cks:peers` — Session Orchestration
 
